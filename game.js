@@ -155,6 +155,7 @@ class Game {
   newRound() {
     const d = newDeck();
     this.round++;
+    this.rstart = [...this.score]; // Stand bei Rundenbeginn (dritter Stecker)
     this.deck = d;
     this.hands = [sortHand(d.splice(0, 6)), sortHand(d.splice(0, 6))];
     this.orig = [[...this.hands[0]], [...this.hands[1]]];
@@ -350,6 +351,7 @@ class Game {
       phase, me: p, names: this.names, dealer: this.dealer,
       score: snap ? snap.score : this.score, back: snap ? snap.back : this.back,
       winner: phase === 'over' ? this.winner : null, win: WIN, round: this.round,
+      rstart: this.rstart,
       hand: this.phase === 'peg' ? this.peg[p] : this.hands[p],
       opp: reveal ? oppCards : oppCards.map(() => null),
       crib: this.crib.map(c => (reveal && (shownStep >= 2 || phase === 'over') ? c : null)),

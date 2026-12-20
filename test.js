@@ -66,3 +66,11 @@ console.log('Bewertungstests bestanden.');
   assert.strictEqual(g.round, 2, 'beide fertig – neue Runde');
 }
 console.log('Tempo-Tests bestanden.');
+
+// Dritter Stecker: Stand bei Rundenbeginn
+{
+  const g = new Game(['A', 'B']);
+  g.score = [40, 55]; g.newRound();
+  assert.deepStrictEqual(g.view(0).rstart, [40, 55], 'Rundenstart merkt sich den Stand');
+}
+console.log('Stecker-Test bestanden.');
